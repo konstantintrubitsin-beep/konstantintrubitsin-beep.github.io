@@ -177,8 +177,8 @@ export const projects = [
     "collection": "product",
     "role": "Direction, AI generalist",
     "cover": "/media/posters/project/rubrik-boy-warm-v02.webp",
-    "mobileCover": "/media/posters/project/rubrik-teaser-final-mobile.png",
-    "mobilePreviewSrc": "/media/commerce/rubrik-teaser-final-mobile-preview.mp4",
+    "mobileCover": "/media/posters/project/rubrik-drive-mobile-cover.webp",
+    "mobilePreviewSrc": "/media/commerce/rubrik-drive-mobile-preview.mp4",
     "listLabel": "Учебная робототехника"
   },
   {
