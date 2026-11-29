@@ -3,14 +3,14 @@ export const projects = [
     "id": "jaded-london",
     "title": "Jaded London",
     "category": "art",
-    "cover": "/media/posters/project/jaded-london-warm-grade-v02-last.png",
+    "cover": "/media/posters/project/jaded-london-source-quality-last.png",
     "coverY": 0.12,
     "clips": [
       {
         "legacyId": "target-hf-20261116-105305-bf5b39b4",
         "type": "video",
-        "src": "/media/art/art-039-full-lip-chin-v03.mp4",
-        "poster": "/media/posters/project/jaded-london-warm-grade-v02-last.png",
+        "src": "/media/art/jaded-london-v06-warm-source-quality.mp4",
+        "poster": "/media/posters/project/jaded-london-source-quality-last.png",
         "description": "Чёрно-белый мех и ремень в холодном свете.",
         "routeAlias": "art-039"
       }

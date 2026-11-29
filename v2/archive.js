@@ -1,7 +1,7 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
-import { projects } from './projects.js?v=c2ce8b8d';
+import { projects } from './projects.js?v=87466627';
 import { createFilmstrip } from './filmstrip.js?v=4ac5b81a';
-import { createProjectPlayer } from './player.js?v=ca8afa15';
+import { createProjectPlayer } from './player.js?v=7c765201';
 import { startProjectTransition } from './project-opening.js?v=9abb2c5b';
 import { wordmark } from './wordmark.js';
 

@@ -584,7 +584,12 @@ html:has(.project-player[open]) {
     flex-direction: column;
   }
 
-  .project-player [data-mute],
+  .project-player [data-mute] {
+    min-height: 35px;
+    padding: 0;
+    align-content: start;
+  }
+
   .project-player__playhead {
     display: none;
   }
