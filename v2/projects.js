@@ -9,7 +9,7 @@ export const projects = [
       {
         "legacyId": "target-hf-20261116-105305-bf5b39b4",
         "type": "video",
-        "src": "/media/art/jaded-london-original-gentle-retouch.mp4",
+        "src": "/media/art/jaded-london-original-corner-patch-v02.mp4",
         "poster": "/media/posters/project/jaded-london-original-last-retouched.webp",
         "description": "Чёрно-белый мех и ремень в холодном свете.",
         "routeAlias": "art-039"
