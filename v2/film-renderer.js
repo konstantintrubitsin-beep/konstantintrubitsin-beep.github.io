@@ -108,7 +108,7 @@ export function createFilmRenderer(canvas) {
 
   function texture(image) {
     if (cache.has(image)) return cache.get(image);
-    if (!image.naturalWidth) return loadPlaceholder;
+    if (!image.complete || !image.naturalWidth) return loadPlaceholder;
     const entry = createTexture();
     let source = image;
     const limit = Math.min(2048, gl.getParameter(gl.MAX_TEXTURE_SIZE));
@@ -149,7 +149,8 @@ export function createFilmRenderer(canvas) {
       gl.uniform2f(controls.viewport, width, height);
     },
     draw(image, { x, y, width, height, coverX = .5, coverY = .5 }, movement, tint, color, zoom, media, reveal = 0) {
-      gl.bindTexture(gl.TEXTURE_2D, texture(image));
+      const posterTexture = texture(image);
+      gl.bindTexture(gl.TEXTURE_2D, posterTexture);
       const sourceRatio = image.naturalWidth / (image.naturalHeight || 1);
       const targetRatio = width / height;
       const horizontal = sourceRatio > targetRatio ? targetRatio / sourceRatio : 1;
@@ -159,7 +160,7 @@ export function createFilmRenderer(canvas) {
       gl.uniform4f(controls.box, x, y, width, height);
       gl.uniform1f(controls.movement, movement);
       gl.uniform1f(controls.tint, tint);
-      gl.uniform1f(controls.loaded, image.naturalWidth ? 1 : 0);
+      gl.uniform1f(controls.loaded, posterTexture === loadPlaceholder ? 0 : 1);
       gl.uniform1f(controls.reveal, reveal);
       gl.uniform3f(controls.fill, color[0] / 255, color[1] / 255, color[2] / 255);
       if (media && reveal > 0) {

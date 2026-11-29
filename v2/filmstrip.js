@@ -1,4 +1,4 @@
-import { createFilmRenderer, mediaRevealProgress } from './film-renderer.js?v=2f785e09';
+import { createFilmRenderer, mediaRevealProgress } from './film-renderer.js?v=2292429b';
 
 // A one-dimensional gallery with a wide lens at the viewing axis.
 export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, reducedMotion }) {
@@ -12,7 +12,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
   const enabled = index => filter === 'all' || items[index].collection === filter;
   const defaultColor = [180, 180, 180];
   function colorOf(item, image) {
-    if (!image.naturalWidth) return defaultColor;
+    if (!image.complete || !image.naturalWidth) return defaultColor;
     if (palette.has(item.id)) return palette.get(item.id);
     const sample = document.createElement('canvas');
     sample.width = 1;
@@ -105,7 +105,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     }
     const { x, y, width, height, coverX, coverY } = box;
     const bend = Math.min(.36, Math.abs(movement));
-    if (tint >= .998 || !image.naturalWidth) {
+    if (tint >= .998 || !image.complete || !image.naturalWidth) {
       ctx.fillStyle = tint ? 'rgb(' + color.join(' ') + ')' : '#eee';
       ctx.fillRect(x, y, width, height);
       return;

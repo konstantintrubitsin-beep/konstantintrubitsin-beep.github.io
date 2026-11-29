@@ -3,14 +3,14 @@ export const projects = [
     "id": "jaded-london",
     "title": "Jaded London",
     "category": "art",
-    "cover": "/media/posters/project/jaded-london-original-last-retouched.png",
+    "cover": "/media/posters/project/jaded-london-original-last-retouched.webp",
     "coverY": 0.12,
     "clips": [
       {
         "legacyId": "target-hf-20261116-105305-bf5b39b4",
         "type": "video",
         "src": "/media/art/jaded-london-original-gentle-retouch.mp4",
-        "poster": "/media/posters/project/jaded-london-original-last-retouched.png",
+        "poster": "/media/posters/project/jaded-london-original-last-retouched.webp",
         "description": "Чёрно-белый мех и ремень в холодном свете.",
         "routeAlias": "art-039"
       }
@@ -84,7 +84,7 @@ export const projects = [
     "id": "seasoned",
     "title": "Seasoned",
     "category": "commerce",
-    "cover": "/media/posters/project/seasoned-second-opening.png",
+    "cover": "/media/posters/project/seasoned-second-opening.webp",
     "coverX": 0.66,
     "mobilePreviewClip": 1,
     "clips": [
