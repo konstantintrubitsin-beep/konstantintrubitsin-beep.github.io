@@ -65,7 +65,6 @@ export function createProjectPlayer({ onClose, onNext }) {
   let media;
   let clipIndex = 0;
   let muted = true;
-  let soundChoiceMade = false;
   let captionsOn = false;
   let volumeAnimation;
   let swipeStart;
@@ -308,20 +307,13 @@ export function createProjectPlayer({ onClose, onNext }) {
       setInfo(false);
       return;
     }
-    if (clip.paused) {
-      if (phone.matches && !soundChoiceMade && !refs.mute.hidden) {
-        muted = false;
-        clip.muted = false;
-        updatePlayback();
-      }
-      void play(clip);
-    } else clip.pause();
+    if (clip.paused) void play(clip);
+    else clip.pause();
   }
 
   function toggleMute() {
     const clip = video();
     if (!clip || refs.mute.hidden) return;
-    soundChoiceMade = true;
     muted = !muted;
     cancelAnimationFrame(volumeAnimation);
     if (phone.matches) {

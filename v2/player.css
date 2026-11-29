@@ -236,13 +236,13 @@ html:has(.project-player[open]) {
   transition: opacity 2s var(--player-easing), transform 2s var(--player-easing);
 }
 
-.project-player__layout.is-idle [data-mute]:not(:focus-visible) {
+.project-player__layout.is-idle [data-mute][aria-pressed=true]:not(:focus-visible) {
   transform: translate(-50%, -150%);
   opacity: 0;
   pointer-events: none;
 }
 
-.project-player__layout.is-idle .project-player__time-summary {
+.project-player__layout.is-idle [data-mute]:is([aria-pressed=true], [hidden]):not(:focus-visible) + .project-player__time-summary {
   opacity: 1;
   transform: translate(-50%, 0);
 }
