@@ -1,7 +1,7 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
-import { projects } from './projects.js?v=87466627';
-import { createFilmstrip } from './filmstrip.js?v=4ac5b81a';
-import { createProjectPlayer } from './player.js?v=a1e09662';
+import { projects } from './projects.js?v=daa1f479';
+import { createFilmstrip } from './filmstrip.js?v=8d579a33';
+import { createProjectPlayer } from './player.js?v=7a04d60b';
 import { startProjectTransition } from './project-opening.js?v=9abb2c5b';
 import { wordmark } from './wordmark.js';
 
@@ -60,8 +60,7 @@ archive.innerHTML = `
   </section>
   <dialog class="bio-panel" aria-labelledby="bio-title">
     <div class="bio-inner" tabindex="-1" autofocus>
-      <button type="button" class="panel-close">Главная</button>
-      <div class="bio-wordmark" aria-hidden="true">${wordmark}</div>
+      <a href="/" class="bio-wordmark" aria-label="Константин Трубицин, на главную">${wordmark}</a>
       <output class="bio-progress" aria-label="Прокрутка">0%</output>
       <div class="bio-body">
         <h1 id="bio-title">Константин Трубицин</h1>
@@ -385,6 +384,7 @@ function openProject(work, replace = false, preview = null) {
   settleView();
   cancelTransition();
   const frames = !replace && !reducedMotion.matches ? openingFrames() : [];
+  filmstrip.setPreviewsPaused(true);
   const index = visible.indexOf(work);
   if (index !== -1) select(index, false);
   if (!currentProject) lastFocus = document.activeElement;
@@ -445,6 +445,7 @@ function syncLocation() {
   const path = location.pathname.replace(/\/$/, '');
   const lastCategory = history.state?.category;
   const { work, clipIndex } = projectFromLocation();
+  filmstrip.setPreviewsPaused(Boolean(work) || path === '/bio');
   const fallback = Object.hasOwn(collections, lastCategory) ? lastCategory : 'all';
   const nextCategory = path === '/bio' || path.startsWith('/projects/') ? fallback
     : categoryByPath.get(path) || 'all';
@@ -520,7 +521,15 @@ $('[data-about]').addEventListener('click', (event) => {
   history.pushState({ archiveOverlay: true, category }, '', '/bio/');
   syncLocation();
 });
-$('.panel-close').addEventListener('click', returnToArchive);
+$('.bio-wordmark').addEventListener('click', event => {
+  if (!plainClick(event)) return;
+  event.preventDefault();
+  if (category === 'all') returnToArchive();
+  else {
+    history.replaceState(null, '', '/');
+    syncLocation();
+  }
+});
 bio.addEventListener('cancel', event => { event.preventDefault(); returnToArchive(); });
 bio.addEventListener('click', event => { if (event.target === bio) returnToArchive(); });
 $('.resume-trigger').addEventListener('click', () => {

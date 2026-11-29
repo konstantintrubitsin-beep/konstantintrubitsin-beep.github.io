@@ -236,15 +236,17 @@ html:has(.project-player[open]) {
   transition: opacity 2s var(--player-easing), transform 2s var(--player-easing);
 }
 
-.project-player__layout.is-idle [data-mute][aria-pressed=true]:not(:focus-visible) {
-  transform: translate(-50%, -150%);
-  opacity: 0;
-  pointer-events: none;
-}
+@media (min-width: 600px) {
+  .project-player__layout.is-idle [data-mute][aria-pressed=true]:not(:focus-visible) {
+    transform: translate(-50%, -150%);
+    opacity: 0;
+    pointer-events: none;
+  }
 
-.project-player__layout.is-idle [data-mute]:is([aria-pressed=true], [hidden]):not(:focus-visible) + .project-player__time-summary {
-  opacity: 1;
-  transform: translate(-50%, 0);
+  .project-player__layout.is-idle [data-mute]:is([aria-pressed=true], [hidden]):not(:focus-visible) + .project-player__time-summary {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 
 .project-player [data-info] {
@@ -570,8 +572,7 @@ html:has(.project-player[open]) {
   .project-player__layout.has-info .project-player__wordmark { left: 150%; }
   .project-player__layout.is-playing:not(.has-status) .project-player__media::after { opacity: 0; }
 
-  .project-player [data-info],
-  .project-player [data-back] {
+  .project-player :is([data-info], [data-back], [data-mute]) {
     box-sizing: content-box;
     min-height: 35px;
     display: flex;
@@ -584,10 +585,23 @@ html:has(.project-player[open]) {
     flex-direction: column;
   }
 
-  .project-player [data-mute] {
-    min-height: 35px;
-    padding: 0;
-    align-content: start;
+  .project-player :is([data-back], [data-info], [data-mute], [data-play], .project-player__timeline,
+                       .project-player__quick-actions) {
+    transition: opacity .28s ease;
+  }
+
+  .project-player__layout.is-idle :is([data-back], [data-info], [data-mute]):not(:focus-visible),
+  .project-player__layout.is-idle :is(.project-player__timeline, .project-player__quick-actions):not(:has(:focus-visible)) {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .project-player__layout.is-idle [data-play]:not(:focus-visible) {
+    transform: translate(-50%, -50%);
+  }
+
+  .project-player__layout.is-idle .project-player__timeline:not(:focus-within) {
+    transform: translateY(-50%);
   }
 
   .project-player__playhead {

@@ -3,14 +3,14 @@ export const projects = [
     "id": "jaded-london",
     "title": "Jaded London",
     "category": "art",
-    "cover": "/media/posters/project/jaded-london-source-quality-last.png",
+    "cover": "/media/posters/project/jaded-london-original-last-retouched.png",
     "coverY": 0.12,
     "clips": [
       {
         "legacyId": "target-hf-20261116-105305-bf5b39b4",
         "type": "video",
-        "src": "/media/art/jaded-london-v06-warm-source-quality.mp4",
-        "poster": "/media/posters/project/jaded-london-source-quality-last.png",
+        "src": "/media/art/jaded-london-original-gentle-retouch.mp4",
+        "poster": "/media/posters/project/jaded-london-original-last-retouched.png",
         "description": "Чёрно-белый мех и ремень в холодном свете.",
         "routeAlias": "art-039"
       }
@@ -86,6 +86,7 @@ export const projects = [
     "category": "commerce",
     "cover": "/media/posters/project/seasoned-second-opening.png",
     "coverX": 0.66,
+    "mobilePreviewClip": 1,
     "clips": [
       {
         "legacyId": "target-a267b473b5c8f5cde6c9c67618234cf77115b7d3",
@@ -176,6 +177,8 @@ export const projects = [
     "collection": "product",
     "role": "Direction, AI generalist",
     "cover": "/media/posters/project/rubrik-boy-warm-v02.webp",
+    "mobileCover": "/media/posters/project/rubrik-teaser-final-mobile.png",
+    "mobilePreviewSrc": "/media/commerce/rubrik-teaser-final-mobile-preview.mp4",
     "listLabel": "Учебная робототехника"
   },
   {

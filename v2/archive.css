@@ -249,13 +249,6 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
 .bio-inner:focus, .resume-bar:focus { outline: none; }
 .bio-wordmark { position: absolute; top: 5svh; left: 50%; }
 .bio-progress { position: fixed; bottom: var(--edge); right: var(--edge); }
-.panel-close {
-  position: fixed;
-  z-index: 2;
-  top: var(--edge);
-  left: var(--edge);
-  text-align: left;
-}
 .bio-body {
   position: relative;
   margin-left: calc(29.1667vw + 11.25px);
@@ -270,8 +263,8 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
 .bio-body address { font-style: normal; }
 .bio-body address a { overflow-wrap: anywhere; }
 .bio-body a, .resume-trigger { text-decoration: underline; }
-.panel-close, .resume-close, .resume-trigger { padding: 0; border: 0; background: #fff; }
-.panel-close:hover, .resume-close:hover { text-decoration: underline; }
+.resume-close, .resume-trigger { padding: 0; border: 0; background: #fff; }
+.resume-close:hover { text-decoration: underline; }
 .resume-bar { display: flex; justify-content: space-between; padding: var(--edge); }
 .resume-pages { height: calc(100% - 3.6rem); overflow: auto; padding-inline: var(--edge); }
 .resume-pages img { display: block; width: min(100%, 880px); height: auto; margin: 0 auto 24px; }
@@ -400,6 +393,17 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
 .mobile-project-title { display: none; }
 @media (max-width: 599px) {
   .bio-progress, .frame-caption { display: none; }
+  .mobile-gallery-preview {
+    position: absolute;
+    inset: 0 -40px;
+    width: calc(100% + 80px);
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .32s ease;
+  }
+  .mobile-gallery-preview.is-visible { opacity: 1; }
   .mobile-project-title {
     position: absolute;
     z-index: 1;

@@ -47,6 +47,8 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
   let hoverIndex = -1;
   let previewTimer;
   let preview = null;
+  let mobilePreviewIndex = -1;
+  let previewsPaused = false;
   let suppressClick = false;
   let morph = 0;
   let morphFrom = 0;
@@ -85,7 +87,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
   }
 
   function imageFor(work) {
-    const source = work.cover || work.clips[0].poster;
+    const source = (mobile() ? work.mobileCover : undefined) || work.cover || work.clips[0].poster;
     if (!posters.has(source)) {
       const image = new Image();
       image.decoding = 'async';
@@ -190,7 +192,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       const item = items[box.index];
       const image = imageFor(item);
       const color = colorOf(item, image);
-      const motion = preview?.index === box.index && preview.media.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
+      const motion = preview?.index === box.index && !preview.inline && preview.media.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA
         ? preview.media : null;
       if (motion && preview.firstFrame === null) preview.firstFrame = time;
       const reveal = motion ? mediaRevealProgress(time - preview.firstFrame) : 0;
@@ -225,7 +227,8 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       }
     }
     if (filterStart && time - filterStart >= 1500) filterStart = 0;
-    if (position !== target || morphStart !== null || filterStart || (preview && !preview.media.paused)) schedule();
+    syncMobilePreview();
+    if (position !== target || morphStart !== null || filterStart || (preview && !preview.inline && !preview.media.paused)) schedule();
     else lastTime = 0;
   }
 
@@ -310,35 +313,79 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
 
   function stopPreview() {
     clearTimeout(previewTimer);
+    mobilePreviewIndex = -1;
     if (!preview) return;
     const { media } = preview;
     preview = null;
     media.pause();
     media.removeAttribute('src');
     media.load();
+    media.remove();
   }
 
-  function cuePreview(index) {
+  function mobilePreviewCandidate() {
+    if (!mobile() || !items.length || opening || previewsPaused || document.hidden || gesture ||
+      reducedMotion.matches || morph || morphStart !== null || position !== target || !Number.isInteger(position)) return -1;
+    const index = wrap(position);
+    return enabled(index) ? index : -1;
+  }
+
+  function syncMobilePreview() {
+    const index = mobilePreviewCandidate();
+    if (index === mobilePreviewIndex) return;
+    if (index < 0) {
+      stopPreview();
+      return;
+    }
+    cuePreview(index, true);
+  }
+
+  function setPreviewsPaused(paused) {
+    if (previewsPaused === paused) return;
+    previewsPaused = paused;
+    if (paused) clearHover();
+    else schedule();
+  }
+
+  function cuePreview(index, inline = false) {
     stopPreview();
-    const clip = items[index].clips[0];
-    if (!renderer || reducedMotion.matches || clip.type !== 'video') return;
+    const work = items[index];
+    const clip = work.clips[inline ? work.mobilePreviewClip ?? 0 : 0];
+    if (inline) mobilePreviewIndex = index;
+    if ((!inline && !renderer) || reducedMotion.matches || clip?.type !== 'video') return;
     previewTimer = setTimeout(() => {
-      if (index !== hoverIndex || !enabled(index)) return;
+      const selected = inline ? mobilePreviewCandidate() : hoverIndex;
+      if (index !== selected || !enabled(index) || previewsPaused || document.hidden) return;
       const media = document.createElement('video');
       media.playsInline = true;
+      media.defaultMuted = true;
       media.muted = true;
       media.loop = true;
-      media.src = clip.src;
-      preview = { index, media, firstFrame: null };
-      media.addEventListener('loadeddata', schedule, { once: true });
-      media.play().then(schedule, () => {});
-    }, 180);
+      media.src = (inline && work.mobilePreviewSrc) || clip.src;
+      preview = { index, media, inline, firstFrame: null };
+      if (inline) {
+        media.className = 'mobile-gallery-preview';
+        media.setAttribute('aria-hidden', 'true');
+        media.style.objectPosition = `${(work.mobileCoverX ?? work.coverX ?? .5) * 100}% ${(work.coverY ?? .5) * 100}%`;
+        canvas.after(media);
+        media.addEventListener('playing', () => {
+          if (preview?.media === media) media.classList.add('is-visible');
+        }, { once: true });
+      } else media.addEventListener('loadeddata', schedule, { once: true });
+      media.play().then(() => { if (!inline) schedule(); }, () => {
+        if (inline && preview?.media === media) {
+          stopPreview();
+          mobilePreviewIndex = index;
+        }
+      });
+    }, inline ? 1000 : 180);
   }
 
   canvas.addEventListener('pointerdown', event => {
     if (event.button !== 0) return;
     gesture = { start: pointerAxis(event), position, dragged: false };
     canvas.setPointerCapture(event.pointerId);
+    if (mobile()) schedule();
   });
   canvas.addEventListener('pointermove', event => {
     if (!gesture) {
@@ -369,15 +416,16 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       setTimeout(() => { suppressClick = false; }, 180);
     }
     gesture = null;
+    if (mobile()) schedule();
   };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
-  canvas.addEventListener('pointerleave', clearHover);
+  canvas.addEventListener('pointerleave', () => { if (!mobile()) clearHover(); });
   canvas.addEventListener('click', event => {
     if (suppressClick) return;
     const box = hit(event);
     if (box && enabled(box.index)) {
-      const playingPreview = preview?.index === box.index ? preview : null;
+      const playingPreview = preview?.index === box.index && !preview.inline ? preview : null;
       if (playingPreview) preview = null;
       clearHover();
       onOpen(box.index, playingPreview);
@@ -385,6 +433,10 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
   });
 
   new ResizeObserver(schedule).observe(canvas);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearHover();
+    else schedule();
+  });
   reducedMotion.addEventListener('change', () => {
     clearHover();
     schedule();
@@ -436,5 +488,5 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     };
   }
 
-  return { setItems, go, wheel, bounds, snapshot, lendSurface, toList, sample: colorOf, refresh: schedule };
+  return { setItems, go, wheel, bounds, snapshot, lendSurface, toList, setPreviewsPaused, sample: colorOf, refresh: schedule };
 }

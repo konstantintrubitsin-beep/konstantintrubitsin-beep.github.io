@@ -68,6 +68,7 @@ export function createProjectPlayer({ onClose, onNext }) {
   let captionsOn = false;
   let volumeAnimation;
   let swipeStart;
+  let revealOnTouch = false;
   let dragPointer;
   let controlsTimer;
   let wheelTimer;
@@ -298,6 +299,7 @@ export function createProjectPlayer({ onClose, onNext }) {
     refs.info.textContent = open ? 'Закрыть' : 'О проекте';
     refs.info.setAttribute('aria-expanded', String(open));
     if (open) refs.details.scrollTop = 0;
+    revealControls();
   }
 
   function togglePlayback() {
@@ -396,12 +398,12 @@ export function createProjectPlayer({ onClose, onNext }) {
   function revealControls() {
     layout.classList.remove('is-idle');
     clearTimeout(controlsTimer);
-    if (phone.matches) return;
+    const clip = video();
+    if (!clip || clip.paused || clip.ended || !refs.details.inert) return;
     controlsTimer = setTimeout(() => {
-      const clip = video();
-      if (clip && !clip.paused && !clip.ended && refs.status.hidden &&
+      if (clip === video() && !clip.paused && !clip.ended && refs.details.inert && refs.status.hidden &&
         !layout.classList.contains('is-scrubbing')) layout.classList.add('is-idle');
-    }, 1500);
+    }, phone.matches ? 2500 : 1500);
   }
 
   function seekFromPointer(event) {
@@ -420,7 +422,7 @@ export function createProjectPlayer({ onClose, onNext }) {
     seekFromPointer(event);
   });
   stage.addEventListener('pointermove', event => {
-    revealControls();
+    if (!phone.matches) revealControls();
     if (event.pointerId === dragPointer) seekFromPointer(event);
   });
   stage.addEventListener('pointerup', event => {
@@ -456,6 +458,19 @@ export function createProjectPlayer({ onClose, onNext }) {
     track.mode = captionsOn ? 'showing' : 'disabled';
     updatePlayback();
   });
+  layout.addEventListener('pointerdown', event => {
+    revealOnTouch = phone.matches && event.pointerType === 'touch' && layout.classList.contains('is-idle');
+  });
+  layout.addEventListener('pointercancel', () => { revealOnTouch = false; });
+  layout.addEventListener('click', event => {
+    if (!phone.matches) return;
+    if (event.detail > 0 && (revealOnTouch || layout.classList.contains('is-idle'))) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    revealOnTouch = false;
+    revealControls();
+  }, true);
   refs.media.addEventListener('click', event => {
     if (event.target === video() && !swipeStart?.acted) togglePlayback();
   });
@@ -489,6 +504,7 @@ export function createProjectPlayer({ onClose, onNext }) {
     open(data, startIndex = 0, { autoplay = false, preview = null } = {}) {
       project = data;
       swipeStart = undefined;
+      revealOnTouch = false;
       clearTimeout(controlsTimer);
       layout.classList.remove('is-idle');
       const fullInfo = data.clips.length > 1 || data.showInfo !== false;
