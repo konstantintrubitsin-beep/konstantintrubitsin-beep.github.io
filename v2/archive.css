@@ -279,7 +279,7 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
 .intro > span { font-size: 6.9vw; line-height: 1; }
 @keyframes intro-out { 44% { clip-path: inset(0); } to { clip-path: inset(50% 0); } }
 @keyframes panel-in { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
-.is-opening-project :is(.filmstrip, .list-strip, .wordmark, .frame-caption, .mobile-credit) {
+.is-opening-project :is(.filmstrip, .list-strip, .wordmark, .frame-caption, .mobile-project-title) {
   visibility: hidden;
 }
 
@@ -299,7 +299,7 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
   opacity: 0;
 }
 
-.is-returning-project :is(.wordmark, .frame-caption, .mobile-credit) {
+.is-returning-project :is(.wordmark, .frame-caption, .mobile-project-title) {
   visibility: hidden;
 }
 
@@ -397,18 +397,22 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
 }
 .frame-caption.is-instagram { text-transform: none; }
 .frame-caption.is-revealed span { transform: translate3d(0, 0, 0); }
-.mobile-credit { display: none; }
+.mobile-project-title { display: none; }
 @media (max-width: 599px) {
   .bio-progress, .frame-caption { display: none; }
-  .mobile-credit {
+  .mobile-project-title {
     position: absolute;
     z-index: 1;
     top: calc(var(--edge) + 2em);
-    left: var(--edge);
+    inset-inline: var(--edge);
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--edge));
     display: block;
     color: #fff;
     font-size: clamp(13px, 3.6vw, 17px);
-    text-shadow: 0 1px 5px #000;
+    line-height: 1.15;
+    text-wrap: balance;
+    text-shadow: 0 1px 3px #000, 0 0 8px #000;
     pointer-events: none;
   }
   .intro { padding: 20px; }

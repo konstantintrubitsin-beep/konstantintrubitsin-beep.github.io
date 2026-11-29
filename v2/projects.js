@@ -3,14 +3,14 @@ export const projects = [
     "id": "jaded-london",
     "title": "Jaded London",
     "category": "art",
-    "cover": "/media/posters/project/jaded-london-last-lossless.png",
+    "cover": "/media/posters/project/jaded-london-warm-grade-v02-last.png",
     "coverY": 0.12,
     "clips": [
       {
         "legacyId": "target-hf-20261116-105305-bf5b39b4",
         "type": "video",
         "src": "/media/art/art-039-full-lip-chin-v03.mp4",
-        "poster": "/media/posters/project/jaded-london-last-lossless.png",
+        "poster": "/media/posters/project/jaded-london-warm-grade-v02-last.png",
         "description": "Чёрно-белый мех и ремень в холодном свете.",
         "routeAlias": "art-039"
       }
@@ -84,6 +84,8 @@ export const projects = [
     "id": "seasoned",
     "title": "Seasoned",
     "category": "commerce",
+    "cover": "/media/posters/project/seasoned-second-opening.png",
+    "coverX": 0.66,
     "clips": [
       {
         "legacyId": "target-a267b473b5c8f5cde6c9c67618234cf77115b7d3",
@@ -181,6 +183,7 @@ export const projects = [
     "title": "Yarden Dachut",
     "category": "art",
     "cover": "/media/posters/project/yarden-dachut-eye-last.jpg",
+    "mobileCoverX": 0.82,
     "clips": [
       {
         "legacyId": "target-hf-20260909-063316-0842bdea",

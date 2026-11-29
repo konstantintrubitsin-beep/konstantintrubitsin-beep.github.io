@@ -1,4 +1,4 @@
-import { createFilmRenderer, mediaRevealProgress } from './film-renderer.js';
+import { createFilmRenderer, mediaRevealProgress } from './film-renderer.js?v=2f785e09';
 
 // A one-dimensional gallery with a wide lens at the viewing axis.
 export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, reducedMotion }) {
@@ -101,7 +101,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       renderer.draw(image, box, movement, tint, color, zoom, motion, reveal);
       return;
     }
-    const { x, y, width, height, coverY } = box;
+    const { x, y, width, height, coverX, coverY } = box;
     const bend = Math.min(.36, Math.abs(movement));
     if (tint >= .998 || !image.naturalWidth) {
       ctx.fillStyle = tint ? 'rgb(' + color.join(' ') + ')' : '#eee';
@@ -112,7 +112,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     const crop = Math.max(.002, zoom * (1 - tint));
     const sourceWidth = width / ratio * crop;
     const sourceHeight = height / ratio * crop;
-    const sx = (image.naturalWidth - sourceWidth) / 2;
+    const sx = (image.naturalWidth - sourceWidth) * coverX;
     const sy = (image.naturalHeight - sourceHeight) * coverY;
     if (bend < .02) {
       ctx.drawImage(image, sx, sy, sourceWidth, sourceHeight, x, y, width, height);
@@ -174,6 +174,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       const layer = (horizontal, vertical) => horizontal + (vertical - horizontal) * morph;
       const box = {
         index, distance,
+        coverX: (isMobile ? items[index].mobileCoverX : undefined) ?? items[index].coverX ?? .5,
         coverY: items[index].coverY ?? .5,
         x: layer(centerX - cardWidth / 2, width * .5 - listWidth / 2),
         y: layer(centerY - cardHeight / 2, height * .5 + distance * (listHeight + 20) - listHeight / 2),
@@ -409,6 +410,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
         y: viewport.top + box.y,
         width: box.width,
         height: box.height,
+        coverX: box.coverX,
         coverY: box.coverY,
         movement: movementAt(viewport.width),
         tint: exclusion(box.index, enabled(box.index) ? 1000 : 500),

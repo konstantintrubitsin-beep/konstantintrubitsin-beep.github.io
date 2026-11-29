@@ -1,4 +1,4 @@
-import { mediaRevealProgress } from './film-renderer.js';
+import { mediaRevealProgress } from './film-renderer.js?v=2f785e09';
 
 const ease = 'cubic-bezier(.6, 0, .1, 1)';
 const openingDuration = 2500;
@@ -28,7 +28,7 @@ function mediaReady(media) {
 }
 
 function drawFlat(context, box, media, reveal) {
-  const { image, x, y, width, height, zoom, tint, color, coverY } = box;
+  const { image, x, y, width, height, zoom, tint, color, coverX, coverY } = box;
   context.fillStyle = 'rgb(' + color.join(' ') + ')';
   context.fillRect(x, y, width, height);
   if (image.naturalWidth && tint < 1) {
@@ -36,7 +36,7 @@ function drawFlat(context, box, media, reveal) {
     const cropWidth = width / scale * zoom;
     const cropHeight = height / scale * zoom;
     context.drawImage(image,
-      (image.naturalWidth - cropWidth) / 2, (image.naturalHeight - cropHeight) * coverY,
+      (image.naturalWidth - cropWidth) * coverX, (image.naturalHeight - cropHeight) * coverY,
       cropWidth, cropHeight, x, y, width, height);
   }
   if (media && reveal > 0) {
@@ -180,6 +180,7 @@ export function startProjectTransition({
       y: mix(selected.y, target.top, expand),
       width: mix(selected.width, target.width, expand),
       height: mix(selected.height, target.height, expand),
+      coverX: mix(selected.coverX, .5, expand),
       coverY: mix(selected.coverY, .5, expand),
       zoom: mix(selected.zoom, 1, expand),
       movement: selected.movement * (1 - expand),

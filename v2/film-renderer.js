@@ -22,7 +22,7 @@ export function createFilmRenderer(canvas) {
     uniform vec2 viewport;
     uniform vec4 box;
     uniform vec2 crop;
-    uniform float cropY;
+    uniform vec2 cropAnchor;
     uniform float movement;
     varying vec2 uv;
     varying vec2 frameUV;
@@ -34,7 +34,7 @@ export function createFilmRenderer(canvas) {
       world.x += sin(f.y * 3.14159265) * movement * .625 * box.z;
       vec2 clip = world / viewport * vec2(2.0, -2.0);
       gl_Position = vec4(clip, 0.0, (600.0 - depth) / 600.0);
-      uv = vec2((f.x - .5) * crop.x + .5, f.y * crop.y + (1.0 - crop.y) * cropY);
+      uv = f * crop + (1.0 - crop) * cropAnchor;
       frameUV = f;
     }
   `));
@@ -67,7 +67,7 @@ export function createFilmRenderer(canvas) {
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniform = name => gl.getUniformLocation(program, name);
-  const controls = Object.fromEntries(['viewport', 'box', 'crop', 'cropY', 'movement', 'fill', 'tint', 'loaded', 'reveal', 'fit'].map(name => [name, uniform(name)]));
+  const controls = Object.fromEntries(['viewport', 'box', 'crop', 'cropAnchor', 'movement', 'fill', 'tint', 'loaded', 'reveal', 'fit'].map(name => [name, uniform(name)]));
   const vertices = [];
   const segments = 36;
   for (let row = 0; row < segments; row++) {
@@ -148,14 +148,14 @@ export function createFilmRenderer(canvas) {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(controls.viewport, width, height);
     },
-    draw(image, { x, y, width, height, coverY = .5 }, movement, tint, color, zoom, media, reveal = 0) {
+    draw(image, { x, y, width, height, coverX = .5, coverY = .5 }, movement, tint, color, zoom, media, reveal = 0) {
       gl.bindTexture(gl.TEXTURE_2D, texture(image));
       const sourceRatio = image.naturalWidth / (image.naturalHeight || 1);
       const targetRatio = width / height;
       const horizontal = sourceRatio > targetRatio ? targetRatio / sourceRatio : 1;
       const vertical = sourceRatio && sourceRatio < targetRatio ? sourceRatio / targetRatio : 1;
       gl.uniform2f(controls.crop, horizontal * zoom, vertical * zoom);
-      gl.uniform1f(controls.cropY, coverY);
+      gl.uniform2f(controls.cropAnchor, coverX, coverY);
       gl.uniform4f(controls.box, x, y, width, height);
       gl.uniform1f(controls.movement, movement);
       gl.uniform1f(controls.tint, tint);

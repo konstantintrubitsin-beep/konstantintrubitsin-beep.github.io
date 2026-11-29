@@ -1,8 +1,8 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
-import { projects } from './projects.js?v=7934276e';
-import { createFilmstrip } from './filmstrip.js?v=95b73aab';
+import { projects } from './projects.js?v=c2ce8b8d';
+import { createFilmstrip } from './filmstrip.js?v=4ac5b81a';
 import { createProjectPlayer } from './player.js?v=ca8afa15';
-import { startProjectTransition } from './project-opening.js';
+import { startProjectTransition } from './project-opening.js?v=9abb2c5b';
 import { wordmark } from './wordmark.js';
 
 const collections = {
@@ -18,7 +18,7 @@ const archive = document.querySelector('#archive');
 archive.innerHTML = `
   <header class="masthead">
     <a href="/" class="wordmark" aria-label="Konstantin Trubitsin, все работы">${wordmark}</a>
-    <a class="role" href="/" aria-label="На главную">AI ARTIST</a>
+    <a class="role" href="/" aria-label="На главную">ИИ-креатор</a>
     <a href="/bio/" class="about-link" data-about>Обо мне</a>
   </header>
   <nav class="archive-bar" aria-label="Портфолио">
@@ -35,7 +35,7 @@ archive.innerHTML = `
   <section id="slider" class="slider" aria-label="Слайдер работ">
     <canvas class="filmstrip" aria-hidden="true"></canvas>
     <div class="frame-caption" aria-hidden="true"><span></span></div>
-    <span class="mobile-credit" hidden></span>
+    <span class="mobile-project-title" aria-hidden="true"></span>
     <a class="feature" id="feature" href="#seasoned">
       <div class="feature-frame" aria-hidden="true"></div>
       <div class="feature-title">
@@ -165,16 +165,18 @@ const filmstrip = createFilmstrip($('.filmstrip'), {
   },
 });
 
+const marks = [[$('.wordmark'), 8], [$('.bio-wordmark'), 20]];
 function fitWordmarks() {
   const width = document.documentElement.clientWidth;
-  const margin = width <= 599 ? 20 : 40;
-  for (const mark of [$('.wordmark'), $('.bio-wordmark')]) {
+  for (const [mark, mobileMargin] of marks) {
+    const margin = width <= 599 ? mobileMargin : 40;
     const textWidth = mark.offsetWidth;
     if (textWidth) mark.style.setProperty('--mark-scale', String((width - margin) / textWidth));
   }
 }
 window.addEventListener('resize', fitWordmarks);
-document.fonts.ready.then(fitWordmarks);
+const markSize = new ResizeObserver(fitWordmarks);
+for (const [mark] of marks) markSize.observe(mark);
 bio.addEventListener('scroll', () => {
   const progress = bio.scrollTop / Math.max(1, bio.scrollHeight - bio.clientHeight);
   $('.bio-progress').value = Math.round(progress * 100) + '%';
@@ -186,7 +188,9 @@ function poster(work) {
   image.alt = '';
   image.decoding = 'async';
   image.src = work.cover || work.clips[0].poster;
-  if (work.coverY !== undefined) image.style.objectPosition = 'center ' + work.coverY * 100 + '%';
+  if (work.coverX !== undefined || work.coverY !== undefined) {
+    image.style.objectPosition = `${(work.coverX ?? .5) * 100}% ${(work.coverY ?? .5) * 100}%`;
+  }
   if (work.coverY === 0) image.style.transformOrigin = 'center top';
   return image;
 }
@@ -195,9 +199,7 @@ function renderFeature(animate) {
   const work = visible[active];
   feature.href = projectRoute(work);
   $('#active-title').textContent = work.title;
-  const credit = $('.mobile-credit');
-  credit.textContent = work.instagram ? '@' + work.instagram : '';
-  credit.hidden = !work.instagram;
+  $('.mobile-project-title').textContent = work.title;
   $('#position').textContent = format(active + 1) + ' / ' + format(visible.length);
   if (animate && !reducedMotion.matches) {
     $('#active-title').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220 });
@@ -366,6 +368,7 @@ function openingFrames(options) {
     const id = tile.dataset.project;
     return [{
       id, slot, image: tile.querySelector('img'), x: rect.left, y: rect.top, width: rect.width, height: rect.height,
+      coverX: catalog[slot].coverX ?? .5,
       coverY: catalog[slot].coverY ?? .5,
       tint: Number(tile.hasAttribute('data-excluded')), color: colors.get(id) || [180, 180, 180],
       movement: 0, zoom: 1,
