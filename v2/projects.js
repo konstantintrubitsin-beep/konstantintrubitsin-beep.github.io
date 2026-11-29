@@ -16,7 +16,8 @@ export const projects = [
       }
     ],
     "collection": "fashion",
-    "role": "AI generalist"
+    "role": "AI generalist",
+    "listLabel": "Бренд одежды"
   },
   {
     "id": "rocketbank",
@@ -76,7 +77,8 @@ export const projects = [
     "date": "Август — сентябрь 2026",
     "description": "Тизер для шопинг-платформы.",
     "role": "AI generalist",
-    "collection": "product"
+    "collection": "product",
+    "listLabel": "Шопинг-платформа"
   },
   {
     "id": "seasoned",
@@ -107,7 +109,8 @@ export const projects = [
     "date": "Сентябрь 2026",
     "description": "Визуальная зарисовка у моря для бренда одежды Seasoned.",
     "collection": "fashion",
-    "role": "AI generalist"
+    "role": "AI generalist",
+    "listLabel": "Бренд одежды"
   },
   {
     "id": "snapbuild",
@@ -123,7 +126,8 @@ export const projects = [
     "client": "Снэпбилд",
     "description": "Концепт проморолика для Снэпбилда, AI-платформы для генерации и редактирования изображений и видео.",
     "role": "Direction, Art Direction, AI generalist",
-    "collection": "product"
+    "collection": "product",
+    "listLabel": "AI-платформа"
   },
   {
     "id": "rubrik",
@@ -169,7 +173,8 @@ export const projects = [
     "description": "Тизер и деморолики к запуску продукта «Рубрик Робототехника».",
     "collection": "product",
     "role": "Direction, AI generalist",
-    "cover": "/media/posters/project/rubrik-boy-warm-v02.webp"
+    "cover": "/media/posters/project/rubrik-boy-warm-v02.webp",
+    "listLabel": "Учебная робототехника"
   },
   {
     "id": "yarden-dachut",
@@ -188,7 +193,8 @@ export const projects = [
     ],
     "description": "Портрет с образом от Yarden Dachut, построенный на переходе от тени к свету.",
     "collection": "fashion",
-    "role": "Direction, AI generalist"
+    "role": "Direction, AI generalist",
+    "listLabel": "Бренд одежды"
   },
   {
     "id": "art-043",
@@ -205,7 +211,8 @@ export const projects = [
     ],
     "showInfo": false,
     "instagram": "mazzyjoya",
-    "collection": "art"
+    "collection": "art",
+    "listLabel": "Видеопортрет"
   },
   {
     "id": "art-005",
@@ -222,6 +229,7 @@ export const projects = [
     "showInfo": false,
     "instagram": "ansxt_",
     "coverY": 0.23,
-    "collection": "art"
+    "collection": "art",
+    "listLabel": "Портрет"
   }
 ];

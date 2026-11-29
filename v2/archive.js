@@ -1,5 +1,5 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
-import { projects } from './projects.js?v=dba41a94';
+import { projects } from './projects.js?v=7934276e';
 import { createFilmstrip } from './filmstrip.js?v=95b73aab';
 import { createProjectPlayer } from './player.js?v=ca8afa15';
 import { startProjectTransition } from './project-opening.js';
@@ -251,7 +251,7 @@ function renderCatalog() {
       for (const [tag, text, className] of [
         ['span', format(index)],
         ['strong', work.title, work.title.startsWith('@') && 'work-row__handle'],
-        ['span', collections[work.collection].label],
+        ['span', work.listLabel],
         ['span', '↗'],
       ]) {
         const cell = document.createElement(tag);
