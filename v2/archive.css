@@ -407,16 +407,16 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
   .mobile-project-title {
     position: absolute;
     z-index: 1;
-    top: calc(var(--edge) + 2em);
-    inset-inline: var(--edge);
-    width: fit-content;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: max-content;
     max-width: calc(100% - 2 * var(--edge));
     display: block;
     color: #fff;
-    font-size: clamp(13px, 3.6vw, 17px);
-    line-height: 1.15;
+    line-height: .97;
+    text-align: center;
     text-wrap: balance;
-    text-shadow: 0 1px 3px #000, 0 0 8px #000;
+    mix-blend-mode: difference;
     pointer-events: none;
   }
   .intro { padding: 20px; }
