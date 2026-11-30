@@ -1,5 +1,5 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
-import { projects } from './projects.js?v=e757ce5a';
+import { projects } from './projects.js?v=a2e39cde';
 import { createFilmstrip } from './filmstrip.js?v=b8c2eb8d';
 import { createProjectPlayer } from './player.js?v=f9bdae87';
 import { startProjectTransition } from './project-opening.js?v=ff6b96a8';
@@ -66,7 +66,7 @@ archive.innerHTML = `
         <h1 id="bio-title">Константин Трубицин</h1>
         <p>Я Костя, ИИ-креатор и дизайнер. Создаю визуальные концепции, рекламные ролики и продуктовые видео.</p>
         <p>Работаю с генеративными инструментами, графикой и монтажом. Могу вести проект целиком или подключаться к команде.</p>
-        <p>Недавние клиенты — Рокетбанк ФИТ, Рубрик Робототехника, AI-платформа Снэпбилд и бренд одежды Seasoned.</p>
+        <p>Недавние клиенты — платформа фит от рокетбанка, рубрик робототехника, ai-платформа снэпбилд и бренд одежды seasoned.</p>
         <p>Работы — ${collectionEntries.slice(1).map(([, { path, label }]) =>
           `<a href="${path}">${label}</a>`).join(', ')}.</p>
         <address>

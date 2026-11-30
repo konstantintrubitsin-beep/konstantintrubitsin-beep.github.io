@@ -1,25 +1,5 @@
 export const projects = [
   {
-    "id": "jaded-london",
-    "title": "Jaded London",
-    "category": "art",
-    "cover": "/media/posters/project/jaded-london-original-last-retouched.webp",
-    "coverY": 0.12,
-    "clips": [
-      {
-        "legacyId": "target-hf-20261116-105305-bf5b39b4",
-        "type": "video",
-        "src": "/media/art/jaded-london-original-corner-patch-v02.mp4",
-        "poster": "/media/posters/project/jaded-london-original-last-retouched.webp",
-        "description": "Чёрно-белый мех и ремень в холодном свете.",
-        "routeAlias": "art-039"
-      }
-    ],
-    "collection": "fashion",
-    "role": "AI generalist",
-    "listLabel": "Бренд одежды"
-  },
-  {
     "id": "rocketbank",
     "title": "Рокетбанк ФИТ",
     "category": "commerce",
@@ -211,6 +191,26 @@ export const projects = [
     "description": "Портрет с образом от Yarden Dachut, построенный на переходе от тени к свету.",
     "collection": "fashion",
     "role": "Direction, AI generalist",
+    "listLabel": "Бренд одежды"
+  },
+  {
+    "id": "jaded-london",
+    "title": "Jaded London",
+    "category": "art",
+    "cover": "/media/posters/project/jaded-london-original-last-retouched.webp",
+    "coverY": 0.12,
+    "clips": [
+      {
+        "legacyId": "target-hf-20261116-105305-bf5b39b4",
+        "type": "video",
+        "src": "/media/art/jaded-london-original-corner-patch-v02.mp4",
+        "poster": "/media/posters/project/jaded-london-original-last-retouched.webp",
+        "description": "Чёрно-белый мех и ремень в холодном свете.",
+        "routeAlias": "art-039"
+      }
+    ],
+    "collection": "fashion",
+    "role": "AI generalist",
     "listLabel": "Бренд одежды"
   },
   {
