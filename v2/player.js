@@ -29,8 +29,8 @@ const markup = `
         <span class="project-player__category" data-category></span>
         <h2 id="project-player-title" data-title></h2>
         <a class="project-player__credit" data-credit target="_blank" rel="noreferrer" hidden></a>
+        <dl data-meta></dl>
         <p data-description></p>
-        <dl data-meta><dt>Роль</dt><dd data-role></dd></dl>
         <div class="project-player__clips" data-clips role="group" aria-label="Материалы проекта" hidden></div>
         <div class="project-player__extras" data-extras>
           <button type="button" data-captions aria-pressed="false" hidden>Субтитры</button>
@@ -58,7 +58,7 @@ export function createProjectPlayer({ onClose, onNext }) {
 
   const refs = Object.fromEntries([
     'back', 'category', 'title', 'info', 'next', 'media', 'playhead', 'status', 'retry', 'details',
-    'meta', 'role', 'credit', 'description', 'timeline', 'current', 'seek', 'duration', 'summary', 'play', 'mute',
+    'meta', 'credit', 'description', 'timeline', 'current', 'seek', 'duration', 'summary', 'play', 'mute',
     'captions', 'fullscreen', 'clips', 'extras', 'quick-actions',
   ].map(key => [key, element.querySelector(`[data-${key}]`)]));
   let project;
@@ -253,8 +253,21 @@ export function createProjectPlayer({ onClose, onNext }) {
     } else {
       refs.credit.removeAttribute('href');
     }
-    refs.meta.hidden = creditOnly || !data.role;
-    refs.role.textContent = data.role || '';
+    const details = creditOnly ? [] : [
+      ['Роль', data.role],
+      ['Период', data.date],
+      ['Формат', data.format],
+    ].filter(([, value]) => value);
+    refs.meta.hidden = !details.length;
+    refs.meta.replaceChildren(...details.map(([label, value]) => {
+      const group = document.createElement('div');
+      const term = document.createElement('dt');
+      const definition = document.createElement('dd');
+      term.textContent = label;
+      definition.textContent = value;
+      group.append(term, definition);
+      return group;
+    }));
     refs.description.hidden = creditOnly || !data.description;
     refs.description.textContent = data.description || '';
   }

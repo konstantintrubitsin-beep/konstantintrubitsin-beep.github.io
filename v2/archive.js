@@ -1,8 +1,8 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
 import { projects } from './projects.js?v=a6472e7f';
-import { createFilmstrip } from './filmstrip.js?v=bd4d87a0';
-import { createProjectPlayer } from './player.js?v=45bef4a8';
-import { startProjectTransition } from './project-opening.js?v=33230f77';
+import { createFilmstrip } from './filmstrip.js?v=b8c2eb8d';
+import { createProjectPlayer } from './player.js?v=24289644';
+import { startProjectTransition } from './project-opening.js?v=ff6b96a8';
 import { wordmark } from './wordmark.js';
 
 const collections = {
@@ -84,7 +84,9 @@ archive.innerHTML = `
     </div>
     <div class="resume-pages" tabindex="0" aria-label="Страницы резюме"></div>
   </dialog>
-  <div class="intro" aria-hidden="true" hidden><span class="intro-count">00</span><span class="intro-total"></span></div>
+  <div class="intro" aria-hidden="true" hidden>
+    <div class="intro-progress"><span class="intro-count">00</span><span class="intro-total"></span></div>
+  </div>
 `;
 
 const $ = (selector) => archive.querySelector(selector);
@@ -561,17 +563,23 @@ if (!sessionStorage.getItem('portfolio-intro') && !reducedMotion.matches && !cur
   sessionStorage.setItem('portfolio-intro', 'seen');
   const intro = $('.intro');
   intro.hidden = false;
-  const start = performance.now();
+  archive.dataset.intro = 'waiting';
+  filmstrip.setPreviewsPaused(true);
   const counter = $('.intro-count');
-  const total = visible.length;
-  $('.intro-total').textContent = '/' + total;
-  const advance = (time) => {
-    const load = Math.min(1, (time - start) / 490);
-    counter.textContent = format(Math.round(load * total));
-    if (load < 1) requestAnimationFrame(advance);
-  };
-  requestAnimationFrame(advance);
-  intro.addEventListener('animationend', event => {
-    if (event.target === intro) intro.hidden = true;
+  let loaded = 0;
+  $('.intro-total').textContent = '/' + format(visible.length);
+  const prepared = filmstrip.preload(visible, () => {
+    counter.textContent = format(++loaded);
+  });
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  Promise.all([wait(380), Promise.race([prepared, wait(1250)])]).then(() => {
+    archive.dataset.intro = 'revealing';
+    intro.addEventListener('animationend', event => {
+      if (event.target !== intro) return;
+      intro.hidden = true;
+      delete archive.dataset.intro;
+      if (!currentProject && !bio.open) filmstrip.setPreviewsPaused(false);
+    });
+    if (mode === 'slider' && !currentProject && !reducedMotion.matches) filmstrip.revealIntro();
   });
 }

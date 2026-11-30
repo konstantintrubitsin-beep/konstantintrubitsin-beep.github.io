@@ -55,6 +55,8 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
   let morphTo = 0;
   let morphStart = null;
   let morphResolve;
+  let introStart = null;
+  const introDuration = 960;
   const morphDuration = 1500;
 
   function toList(next, instant = false) {
@@ -96,6 +98,16 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       posters.set(source, image);
     }
     return posters.get(source);
+  }
+
+  function preload(works, onProgress) {
+    return Promise.all(works.map(work => imageFor(work).decode().catch(() => {}).then(onProgress)));
+  }
+
+  function revealIntro() {
+    if (mobile()) return;
+    introStart = performance.now();
+    schedule();
   }
 
   function drawPoster(image, box, movement, tint, color, zoom, motion, reveal) {
@@ -155,6 +167,8 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     boxes = [];
     if (!items.length) return;
     const isMobile = mobile();
+    const introProgress = introStart === null ? 1 : Math.min(1, Math.max(0, (time - introStart) / introDuration));
+    const introScale = 1 - .93 * (1 - introProgress) ** 3;
     const base = Math.round(position);
     const radius = Math.min(isMobile ? 2 : 5, Math.floor(items.length / 2));
     for (let step = -radius; step <= radius; step++) {
@@ -166,9 +180,9 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       const hidden = exclusion(index, 1500);
       const baseWidth = desktopCardWidth(width);
       const baseHeight = baseWidth / 1.5;
-      const cardWidth = isMobile ? width + 80 : baseWidth * (1 - hidden * .5);
-      const cardHeight = isMobile ? height : baseHeight * (1 - hidden * .5);
-      const centerX = width * .5 + (isMobile ? 0 : distance * (baseWidth + 10));
+      const cardWidth = isMobile ? width + 80 : baseWidth * (1 - hidden * .5) * introScale;
+      const cardHeight = isMobile ? height : baseHeight * (1 - hidden * .5) * introScale;
+      const centerX = width * .5 + (isMobile ? 0 : distance * (baseWidth + 10) * introScale);
       const offset = (index % 2 ? -1 : 1) * (((index * 37 + 19) % 101) / 100 * 2.5) * baseHeight * hidden;
       const centerY = isMobile ? height * (.5 + distance) : height * .5 + offset;
       const listWidth = Math.max(70, width * .083333 - 12.5);
@@ -228,7 +242,9 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     }
     if (filterStart && time - filterStart >= 1500) filterStart = 0;
     syncMobilePreview();
-    if (position !== target || morphStart !== null || filterStart || (preview && !preview.inline && !preview.media.paused)) schedule();
+    if (introStart !== null && time - introStart >= introDuration) introStart = null;
+    if (position !== target || morphStart !== null || introStart !== null ||
+      filterStart || (preview && !preview.inline && !preview.media.paused)) schedule();
     else lastTime = 0;
   }
 
@@ -488,5 +504,5 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     };
   }
 
-  return { setItems, go, wheel, bounds, snapshot, lendSurface, toList, setPreviewsPaused, sample: colorOf, refresh: schedule };
+  return { setItems, go, wheel, bounds, snapshot, lendSurface, toList, preload, revealIntro, setPreviewsPaused, sample: colorOf, refresh: schedule };
 }

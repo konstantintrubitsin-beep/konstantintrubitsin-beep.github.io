@@ -4,7 +4,6 @@ const ease = 'cubic-bezier(.6, 0, .1, 1)';
 const openingDuration = 2500;
 const exitDuration = 2000;
 const returnDuration = 1500;
-const wordmarkReturnBaselineDuration = 750;
 const mix = (from, to, progress) => from + (to - from) * progress;
 
 function openingProgress(time) {
@@ -54,47 +53,43 @@ function drawFlat(context, box, media, reveal) {
 }
 
 function animateWordmark(wordmark, galleryWordmark, returning) {
-  const layoutBounds = wordmark.parentElement.getBoundingClientRect();
-  const timing = { duration: returning ? returnDuration : exitDuration, easing: ease, fill: 'both' };
-  const animate = (element, galleryPose, playerPose, options = timing) =>
-    element.animate(returning ? [playerPose, galleryPose] : [galleryPose, playerPose], options);
-
-  function measure(part) {
-    const box = part.getBoundingClientRect();
-    const style = getComputedStyle(part);
-    const width = parseFloat(style.width);
-    if (!box.width || !box.height || !width) return null;
-    return {
-      type: {
-        left: (box.left - layoutBounds.left) + 'px',
-        fontSize: style.fontSize,
-        letterSpacing: style.letterSpacing,
-        transform: `scaleX(${box.width / width})`,
-      },
-      baseline: { bottom: (layoutBounds.bottom - box.bottom) + 'px' },
-    };
-  }
-
-  const galleryParts = [...galleryWordmark.children].map(measure);
-  const playerParts = [...wordmark.children].map(measure);
-  if (galleryParts.length !== playerParts.length || [...galleryParts, ...playerParts].some(pose => !pose)) return null;
+  const layout = wordmark.parentElement.getBoundingClientRect();
+  const galleryParts = [...galleryWordmark.children].map(part => part.getBoundingClientRect());
+  const playerParts = [...wordmark.children].map(part => {
+    const { fontSize, letterSpacing } = getComputedStyle(part);
+    return { box: part.getBoundingClientRect(), fontSize, letterSpacing };
+  });
+  const parts = [...galleryParts, ...playerParts.map(part => part.box)];
+  if (galleryParts.length !== playerParts.length || parts.some(box => !box.width || !box.height)) return null;
 
   const style = getComputedStyle(wordmark);
   const overlay = wordmark.cloneNode(true);
   overlay.className = 'project-opening-wordmark';
   wordmark.after(overlay);
+  const timing = {
+    duration: returning ? returnDuration : openingDuration,
+    easing: ease,
+    fill: 'both',
+    direction: returning ? 'reverse' : 'normal',
+  };
 
   [...overlay.children].forEach((part, index) => {
     const from = galleryParts[index];
-    const to = playerParts[index];
-    // Lay out glyphs at their actual size throughout the transition.
-    animate(part, from.type, to.type);
-    // Settle on the gallery baseline before the logo finishes growing.
-    animate(part, from.baseline, to.baseline,
-      returning ? { ...timing, duration: wordmarkReturnBaselineDuration } : timing);
+    const { box: to, fontSize, letterSpacing } = playerParts[index];
+    part.style.left = (to.left - layout.left) + 'px';
+    part.style.bottom = (layout.bottom - to.bottom) + 'px';
+    part.style.fontSize = fontSize;
+    part.style.letterSpacing = letterSpacing;
+    part.animate([
+      { transform: `translate(${from.left - to.left}px, ${from.bottom - to.bottom}px) scale(${from.width / to.width}, ${from.height / to.height})` },
+      { transform: 'none' },
+    ], timing);
   });
-  animate(overlay, { color: '#000', opacity: 1 }, { color: style.color, opacity: style.opacity });
-
+  overlay.animate([
+    { color: '#000', opacity: 1 },
+    { color: '#000', opacity: .68, offset: .36 },
+    { color: style.color, opacity: style.opacity },
+  ], timing);
   return () => overlay.remove();
 }
 

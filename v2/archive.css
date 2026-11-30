@@ -268,9 +268,44 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
 .resume-bar { display: flex; justify-content: space-between; padding: var(--edge); }
 .resume-pages { height: calc(100% - 3.6rem); overflow: auto; padding-inline: var(--edge); }
 .resume-pages img { display: block; width: min(100%, 880px); height: auto; margin: 0 auto 24px; }
-.intro { position: fixed; z-index: 10; inset: 0; display: flex; align-items: flex-start; justify-content: space-between; padding: var(--edge); pointer-events: none; background: #fff; animation: intro-out 1.15s var(--panel-ease) forwards; }
-.intro > span { font-size: 6.9vw; line-height: 1; }
-@keyframes intro-out { 44% { clip-path: inset(0); } to { clip-path: inset(50% 0); } }
+.intro {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: #fff;
+}
+.intro-progress {
+  display: flex;
+  align-items: baseline;
+  gap: .12em;
+  font-size: clamp(48px, 8vw, 124px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.intro-total { color: #595959; font-size: .42em; }
+#archive[data-intro=revealing] .intro { animation: intro-clear 960ms ease both; }
+#archive[data-intro=revealing] .intro-progress { animation: intro-counter-out 380ms var(--panel-ease) both; }
+#archive[data-intro=revealing] .wordmark { animation: intro-wordmark-in 960ms var(--panel-ease) both; }
+#archive[data-intro=revealing] .reference-list .list-strip { animation: intro-gallery-in 960ms var(--panel-ease) both; }
+
+@keyframes intro-clear {
+  0% { opacity: 1; }
+  30%, 100% { opacity: 0; }
+}
+@keyframes intro-counter-out {
+  to { opacity: 0; translate: 0 7svh; }
+}
+@keyframes intro-wordmark-in {
+  0%, 13% { opacity: 0; translate: 0 10svh; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes intro-gallery-in {
+  from { clip-path: inset(49% 0); }
+  to { clip-path: inset(0); }
+}
 @keyframes panel-in { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 .is-opening-project :is(.filmstrip, .list-strip, .wordmark, .frame-caption, .mobile-project-title) {
   visibility: hidden;
@@ -419,6 +454,5 @@ html:has(.bio-panel[open], .resume-panel[open]) { overflow: hidden; }
     mix-blend-mode: difference;
     pointer-events: none;
   }
-  .intro { padding: 20px; }
-  .intro > span { font-size: 5.55556vw; }
+  #archive[data-intro=revealing] .slider > .filmstrip { animation: intro-gallery-in 960ms var(--panel-ease) both; }
 }
