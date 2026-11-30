@@ -1,5 +1,5 @@
 import { createReferenceList } from './reference-list.js?v=34d9686e';
-import { projects } from './projects.js?v=16b6a19a';
+import { projects } from './projects.js?v=e757ce5a';
 import { createFilmstrip } from './filmstrip.js?v=b8c2eb8d';
 import { createProjectPlayer } from './player.js?v=f9bdae87';
 import { startProjectTransition } from './project-opening.js?v=ff6b96a8';

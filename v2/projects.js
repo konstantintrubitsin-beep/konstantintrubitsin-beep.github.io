@@ -182,7 +182,7 @@ export const projects = [
     "mobileCover": "/media/posters/project/rubrik-teaser-end-centered-mobile.webp",
     "mobileCoverX": 0.47,
     "mobilePreviewSrc": "/media/commerce/rubrik-teaser-phone-install-mobile-preview.mp4",
-    "listLabel": "Учебная робототехника"
+    "listLabel": "Образовательная платформа"
   },
   {
     "id": "yarden-dachut",
