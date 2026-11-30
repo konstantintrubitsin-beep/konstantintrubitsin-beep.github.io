@@ -165,7 +165,7 @@ export const projects = [
         "legacyId": "target-programming",
         "title": "Модульное программирование",
         "type": "video",
-        "src": "/media/commerce/commerce-006.mp4?v=866a0af5",
+        "src": "/media/commerce/commerce-006.mp4?v=4a9d4c21",
         "hasAudio": false,
         "loadCompleteVideo": true,
         "poster": "/media/posters/video/commerce-006.jpg?v=ca7b17d9",
