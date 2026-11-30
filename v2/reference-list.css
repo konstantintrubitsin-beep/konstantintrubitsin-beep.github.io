@@ -46,7 +46,8 @@
     scrollbar-width: none;
   }
   #archive .reference-list .work-row {
-    grid-template-columns: calc(12.5vw - 3.75px) calc(62.5vw - 18.75px) calc(16.666667vw - 5px) minmax(0, 1fr);
+    grid-template-columns: 2.3em minmax(0, 1fr) 15em 1em;
+    column-gap: .5em;
     min-height: 0;
     height: var(--ui);
     letter-spacing: -.01em;

@@ -55,6 +55,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
   let morphTo = 0;
   let morphStart = null;
   let morphResolve;
+  let listCenter = 0;
   let introStart = null;
   const introDuration = 960;
   const morphDuration = 1500;
@@ -64,6 +65,8 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
     const value = next ? 1 : 0;
     morphResolve?.();
     morphResolve = null;
+    listCenter = lastSelected;
+    go(listCenter);
     if (instant || reducedMotion.matches) {
       morph = value;
       morphStart = null;
@@ -185,17 +188,20 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       const centerX = width * .5 + (isMobile ? 0 : distance * (baseWidth + 10) * introScale);
       const offset = (index % 2 ? -1 : 1) * (((index * 37 + 19) % 101) / 100 * 2.5) * baseHeight * hidden;
       const centerY = isMobile ? height * (.5 + distance) : height * .5 + offset;
-      const listWidth = Math.max(70, width * .083333 - 12.5);
+      const compactWidth = Math.max(70, width / 12 - 12.5);
+      const listWidth = compactWidth * (enabled(index) ? 1 : .8);
       const listHeight = listWidth / 1.5;
+      const listY = height * .5 + (index - listCenter) * (compactWidth / 1.5 + 20);
       const layer = (horizontal, vertical) => horizontal + (vertical - horizontal) * morph;
       const box = {
         index, distance,
         coverX: (isMobile ? items[index].mobileCoverX : undefined) ?? items[index].coverX ?? .5,
         coverY: items[index].coverY ?? .5,
         x: layer(centerX - cardWidth / 2, width * .5 - listWidth / 2),
-        y: layer(centerY - cardHeight / 2, height * .5 + distance * (listHeight + 20) - listHeight / 2),
+        y: layer(centerY - cardHeight / 2, listY - listHeight / 2),
         width: layer(cardWidth, listWidth),
         height: layer(cardHeight, listHeight),
+        zoom: isMobile ? 1 : layer(.85, 1 / 1.14),
       };
       if (box.x + box.width < 0 || box.x > width || box.y + box.height < 0 || box.y > height) continue;
       boxes.push(box);
@@ -211,7 +217,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
       if (motion && preview.firstFrame === null) preview.firstFrame = time;
       const reveal = motion ? mediaRevealProgress(time - preview.firstFrame) : 0;
       drawPoster(image, box, movement, exclusion(box.index, enabled(box.index) ? 1000 : 500),
-        color, isMobile ? 1 : .85, motion, reveal);
+        color, box.zoom, motion, reveal);
     }
   }
 
@@ -483,7 +489,7 @@ export function createFilmstrip(canvas, { onSelect, onOpen, onHover, onColor, re
         movement: movementAt(viewport.width),
         tint: exclusion(box.index, enabled(box.index) ? 1000 : 500),
         color: colorOf(item, image),
-        zoom: mobile() ? 1 : .85,
+        zoom: box.zoom,
       };
     });
   }
