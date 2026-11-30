@@ -167,6 +167,7 @@ export const projects = [
         "type": "video",
         "src": "/media/commerce/commerce-006.mp4?v=866a0af5",
         "hasAudio": false,
+        "loadCompleteVideo": true,
         "poster": "/media/posters/video/commerce-006.jpg?v=ca7b17d9",
         "description": "Ребёнок задаёт роботу команды через интерфейс на ноутбуке."
       }

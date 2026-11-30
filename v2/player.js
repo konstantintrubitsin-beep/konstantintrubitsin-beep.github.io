@@ -63,6 +63,8 @@ export function createProjectPlayer({ onClose, onNext }) {
   ].map(key => [key, element.querySelector(`[data-${key}]`)]));
   let project;
   let media;
+  let mediaDownload;
+  let mediaObjectUrl;
   let clipIndex = 0;
   let muted = true;
   let captionsOn = false;
@@ -126,6 +128,8 @@ export function createProjectPlayer({ onClose, onNext }) {
 
   function clearMedia() {
     const clip = video();
+    mediaDownload?.controller.abort();
+    mediaDownload = null;
     cancelAnimationFrame(volumeAnimation);
     clearTimeout(waitingTimer);
     clearTimeout(wheelTimer);
@@ -138,9 +142,17 @@ export function createProjectPlayer({ onClose, onNext }) {
       clip.removeAttribute('src');
       clip.load();
     }
+    if (mediaObjectUrl) {
+      URL.revokeObjectURL(mediaObjectUrl);
+      mediaObjectUrl = null;
+    }
   }
 
   async function play(clip) {
+    if (mediaDownload) {
+      mediaDownload.playWhenReady = true;
+      return;
+    }
     try {
       await clip.play();
     } catch (error) {
@@ -151,6 +163,25 @@ export function createProjectPlayer({ onClose, onNext }) {
         setStatus('Не удалось запустить видео.', true);
       }
       updatePlayback();
+    }
+  }
+
+  async function loadCompleteVideo(clip, src, autoplay) {
+    const download = { controller: new AbortController(), playWhenReady: autoplay };
+    mediaDownload = download;
+    try {
+      const response = await fetch(src, { signal: download.controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const file = await response.blob();
+      if (mediaDownload !== download) return;
+      mediaDownload = null;
+      mediaObjectUrl = URL.createObjectURL(file);
+      clip.src = mediaObjectUrl;
+      if (download.playWhenReady) void play(clip);
+    } catch {
+      if (download.controller.signal.aborted || clip !== media) return;
+      mediaDownload = null;
+      setStatus('Видео не загрузилось.', true);
     }
   }
 
@@ -228,7 +259,8 @@ export function createProjectPlayer({ onClose, onNext }) {
       on('load', () => setStatus(''));
     }
 
-    if (!preview) browserMedia.src = item.src;
+    const loadComplete = !preview && isVideo && item.loadCompleteVideo;
+    if (!preview && !loadComplete) browserMedia.src = item.src;
     refs.media.append(browserMedia);
     if (preview && browserMedia.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
       browserMedia.classList.add('has-frame');
@@ -236,7 +268,8 @@ export function createProjectPlayer({ onClose, onNext }) {
     }
     updateTime();
     updatePlayback();
-    if (isVideo && autoplay) void play(browserMedia);
+    if (loadComplete) void loadCompleteVideo(browserMedia, item.src, autoplay);
+    else if (isVideo && autoplay) void play(browserMedia);
   }
 
   function fillDetails(data, creditOnly) {
