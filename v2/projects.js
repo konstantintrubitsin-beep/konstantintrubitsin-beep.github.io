@@ -179,16 +179,24 @@ export const projects = [
     "cover": "/media/posters/project/rubrik-boy-warm-v02.webp",
     "mobileCover": "/media/posters/project/rubrik-teaser-end-centered-mobile.webp",
     "mobileCoverX": 0.47,
-    "mobilePreviewSrc": "/media/commerce/rubrik-teaser-opening-mobile-preview.mp4",
+    "mobilePreviewSrc": "/media/commerce/rubrik-teaser-phone-install-mobile-preview.mp4",
     "listLabel": "Учебная робототехника"
   },
   {
     "id": "yarden-dachut",
     "title": "Yarden Dachut",
     "category": "art",
-    "cover": "/media/posters/project/yarden-dachut-eye-last.jpg",
-    "mobileCoverX": 0.82,
+    "cover": "/media/posters/project/yarden-dachut-floor-last.webp",
+    "mobileCoverX": 0.72,
     "clips": [
+      {
+        "legacyId": "target-hf-20261113-1222212321-98eaced0-2",
+        "type": "video",
+        "src": "/media/art/art-040.mp4",
+        "poster": "/media/posters/project/yarden-dachut-floor-last.webp",
+        "routeAlias": "art-040",
+        "description": "Девушка в образе Yarden Dachut лежит на полу."
+      },
       {
         "legacyId": "target-hf-20260909-063316-0842bdea",
         "type": "video",

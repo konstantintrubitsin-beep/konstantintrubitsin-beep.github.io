@@ -277,7 +277,13 @@ export function createProjectPlayer({ onClose, onNext }) {
         button.setAttribute('aria-label', (item.type === 'video' ? 'Видео ' : 'Кадр ') + (index + 1));
       }
       button.addEventListener('click', () => {
-        if (index !== clipIndex) selectClip(index);
+        if (phone.matches) setInfo(false);
+        if (index !== clipIndex) {
+          selectClip(index);
+        } else if (phone.matches) {
+          const clip = video();
+          if (clip?.paused) void play(clip);
+        }
       });
       return button;
     }));
