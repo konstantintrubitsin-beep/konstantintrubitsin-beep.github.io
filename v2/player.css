@@ -287,11 +287,11 @@ html:has(.project-player[open]) {
   text-shadow: 0 1px 5px #000;
 }
 
-.project-player__layout.has-credit-info .project-player__quick-actions {
+.project-player__layout.has-compact-info .project-player__quick-actions {
   right: calc(var(--player-gutter) + 6em);
 }
 
-.project-player__layout.has-credit-info.has-info .project-player__quick-actions {
+.project-player__layout.has-compact-info.has-info .project-player__quick-actions {
   visibility: hidden;
 }
 
@@ -606,6 +606,11 @@ html:has(.project-player[open]) {
 
   .project-player__layout.has-info .project-player__wordmark { left: 150%; transform: translateX(-50%); }
   .project-player__layout.is-playing:not(.has-status) .project-player__media::after { opacity: 0; }
+
+  .project-player__layout.has-compact-info .project-player__quick-actions {
+    top: calc(var(--player-gutter) + var(--player-viewport-top, 0px) + 35px);
+    right: calc(var(--player-gutter) + var(--player-viewport-right, 0px));
+  }
 
   .project-player :is([data-info], [data-back], [data-mute]) {
     box-sizing: content-box;

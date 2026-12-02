@@ -561,12 +561,13 @@ export function createProjectPlayer({ onClose, onNext }) {
       layout.classList.remove('is-idle');
       const fullInfo = data.clips.length > 1 || data.showInfo !== false;
       const creditOnly = !fullInfo && data.showCreditInfo === true && Boolean(data.instagram);
+      const compactInfo = !fullInfo && (creditOnly || Boolean(data.role));
       fillDetails(data, creditOnly);
       fillClipList(data.clips);
       setInfo(false);
-      refs.info.hidden = !fullInfo && !creditOnly;
+      refs.info.hidden = !fullInfo && !compactInfo;
       refs['quick-actions'].hidden = fullInfo;
-      layout.classList.toggle('has-credit-info', creditOnly);
+      layout.classList.toggle('has-compact-info', compactInfo);
       const extrasContainer = fullInfo ? refs.meta.parentElement : refs['quick-actions'];
       if (refs.extras.parentElement !== extrasContainer) extrasContainer.append(refs.extras);
       if (!element.open) element.showModal();

@@ -92,7 +92,7 @@ export const projects = [
     "date": "Сентябрь 2026",
     "description": "Визуальная зарисовка у моря для бренда одежды Seasoned.",
     "collection": "fashion",
-    "role": "AI generalist",
+    "role": "Art Direction, AI generalist",
     "listLabel": "Бренд одежды"
   },
   {
@@ -210,7 +210,7 @@ export const projects = [
       }
     ],
     "collection": "fashion",
-    "role": "AI generalist",
+    "role": "Art Direction, AI generalist",
     "listLabel": "Бренд одежды"
   },
   {
@@ -226,6 +226,7 @@ export const projects = [
         "poster": "/media/posters/project/mazzyjoya-closeup.jpg"
       }
     ],
+    "role": "Art Direction",
     "showInfo": false,
     "instagram": "mazzyjoya",
     "collection": "art",
@@ -243,6 +244,7 @@ export const projects = [
         "poster": "/media/posters/art-v2/art-005.jpg"
       }
     ],
+    "role": "Art Direction",
     "showInfo": false,
     "instagram": "ansxt_",
     "coverY": 0.23,
