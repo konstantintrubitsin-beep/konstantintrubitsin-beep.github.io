@@ -108,7 +108,7 @@ export const projects = [
     ],
     "client": "Снэпбилд",
     "description": "Концепт проморолика для Снэпбилда, AI-платформы для генерации и редактирования изображений и видео.",
-    "role": "Direction, Art Direction, AI generalist",
+    "role": "Art Direction, AI generalist",
     "collection": "product",
     "listLabel": "AI-платформа"
   },
@@ -157,7 +157,7 @@ export const projects = [
     "format": "Тизер и демонстрационные ролики",
     "description": "Тизер и деморолики к запуску продукта «Рубрик Робототехника».",
     "collection": "product",
-    "role": "Direction, AI generalist",
+    "role": "Art Direction, AI generalist",
     "cover": "/media/posters/project/rubrik-boy-warm-v02.webp",
     "mobileCover": "/media/posters/project/rubrik-teaser-end-centered-mobile.webp",
     "mobileCoverX": 0.47,
@@ -190,7 +190,7 @@ export const projects = [
     ],
     "description": "Портрет с образом от Yarden Dachut, построенный на переходе от тени к свету.",
     "collection": "fashion",
-    "role": "Direction, AI generalist",
+    "role": "Art Direction, AI generalist",
     "listLabel": "Бренд одежды"
   },
   {
